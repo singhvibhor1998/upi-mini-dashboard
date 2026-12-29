@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPI app share, Dec 2025 to Nov 2026</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f6;--card:#fff;--ink:#14213d;--mute:#5b6478;--line:#d5dbe6;--up:#1b7f4b;--down:#c0352b;--g1:#14213d;--g2:#9aa3b5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101827;--card:#182338;--ink:#eef1f6;--mute:#a7b0c3;--line:#2c3a55;--up:#52c78a;--down:#ff7b6e;--g1:#eef1f6;--g2:#6f7a91}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 16px}
+h1{font:600 clamp(24px,4vw,36px)/1.2 Georgia,serif;margin:0}p{color:var(--mute);margin:6px 0 20px}
+h2{font-size:15px;margin:0 0 10px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-bottom:14px}
+.k{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:14px}
+section,.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.c b{display:block;font-size:30px}.up{color:var(--up)}.down{color:var(--down)}
+svg{width:100%;height:auto;font-size:12px;fill:var(--mute)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+.bar{display:grid;grid-template-columns:110px 1fr 48px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:14px;background:currentColor}
+footer{color:var(--mute);font-size:12px}
+</style></head><body><main>
+<h1>Navi gained the most UPI share. Google Pay lost the most.</h1>
+<p>Share of app-wise UPI transaction volume, December 2025 to November 2026</p>
+<div class="k">
+<div class="c">Navi share, Nov 2026<b>5.54%</b><span class="up">▲ 2.35 points since Dec</span></div>
+<div class="c">Google Pay share, Nov 2026<b>31.68%</b><span class="down">▼ 2.97 points since Dec</span></div>
+<div class="c">Top 3 apps combined, Nov 2026<b>84.91%</b><span>▼ 3.88 points since Dec</span></div>
+</div>
+<div class="g">
+<section><h2>Monthly share of four large apps</h2><svg id="t" viewBox="0 0 520 300" role="img" aria-label="Monthly share of PhonePe, Google Pay, Paytm and Navi"></svg></section>
+<section><h2>Biggest gainers and losers, share points</h2><div id="b"></div></section>
+</div>
+<div class="g">
+<section><h2>Scorecard</h2><div class="wrap"><table>
+<tr><th>App</th><th>Dec 2025</th><th>Nov 2026</th><th>Change</th><th>Volume growth</th></tr>
+<tr><td>Navi</td><td>3.18%</td><td>5.54%</td><td class="up">+2.35</td><td>102.0%</td></tr>
+<tr><td>Paytm</td><td>7.70%</td><td>7.92%</td><td class="up">+0.22</td><td>19.4%</td></tr>
+<tr><td>PhonePe</td><td>46.44%</td><td>45.31%</td><td class="down">−1.13</td><td>13.3%</td></tr>
+<tr><td>Google Pay</td><td>34.65%</td><td>31.68%</td><td class="down">−2.97</td><td>6.2%</td></tr>
+</table></div><p>Total app volume grew 16.1%. Apps growing more slowly than that lost share.</p></section>
+<section><h2>Top 3 combined share by month</h2><svg id="c" viewBox="0 0 520 220" role="img" aria-label="Top 3 share fell from 88.79% to 84.91%"></svg></section>
+</div>
+<footer>Source: NPCI app-wise UPI data. App-wise totals are 0.5% to 2.5% below NPCI’s monthly UPI volume (larger gaps from December 2025 to February 2026); the cause is not identified. Point changes are calculated from unrounded shares.</footer>
+</main><script>
+const M=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const x=i=>36+i*40;
+function axis(y,ticks){return ticks.map(v=>`<line x1="36" x2="476" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+4}">${v}%</text>`).join('')}
+function months(h){return M.map((m,i)=>`<text x="${x(i)}" y="${h}" text-anchor="middle">${m}</text>`).join('')}
+function line(d,y,c,w){return `<polyline fill="none" stroke="${c}" stroke-width="${w}" points="${d.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+d.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${c}"><title>${M[i]}: ${v.toFixed(2)}%</title></circle>`).join('')}
+const y=v=>270-v*5;
+let s=axis(y,[0,10,20,30,40,50])+months(292);
+[['PhonePe','var(--g1)',[46.44,46.60,46.51,46.70,46.52,46.55,46.43,46.15,45.87,45.57,45.34,45.31]],
+['Google Pay','var(--down)',[34.65,33.98,33.90,33.50,33.14,32.95,32.80,32.51,32.43,32.23,32.09,31.68]],
+['Paytm','var(--g2)',[7.70,7.80,7.99,7.87,8.01,7.96,7.97,8.09,8.07,8.12,7.96,7.92]],
+['Navi','var(--up)',[3.18,3.33,3.26,3.51,3.61,3.57,3.73,4.03,4.42,4.76,5.04,5.54]]].forEach(([n,c,d])=>{
+s+=line(d,y,c,2.5)+`<text x="520" y="${y(d[11])+(n=='Paytm'?-4:n=='Navi'?10:4)}" text-anchor="end" style="fill:${c};font-size:10px">${n=='Google Pay'?'GPay':n}</text>`});
+t.innerHTML=s;
+const y2=v=>190-(v-84)*30;
+c.innerHTML=axis(y2,[84,86,88,90])+months(214)+line([88.79,88.39,88.40,88.08,87.68,87.45,87.20,86.75,86.37,85.92,85.40,84.91],y2,'var(--g1)',2.5)+'<text x="476" y="12" text-anchor="end">Axis starts at 84%</text>';
+b.innerHTML=[['Navi',2.35],['Whatsapp',.41],['BHIM',.35],['super.money',.29],['FamApp by Trio',.24],['HDFC Bank Apps',-.13],['Axis Bank Apps',-.14],['Cred',-.16],['PhonePe',-1.13],['Google Pay',-2.97]].map(([n,v])=>`<div class="bar ${v>0?'up':'down'}"><span style="color:var(--ink)">${n}</span><span><i style="width:${Math.abs(v)/2.97*100}%"></i></span><span>${v>0?'+':'−'}${Math.abs(v).toFixed(2)}</span></div>`).join('');
+</script></body></html>
